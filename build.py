@@ -10,7 +10,7 @@ import os
 from urllib.parse import urlparse
 
 SITE = "https://canipay.github.io"
-JAM_TAG = '<meta name="jam-challenge" content="jam-b7dbfc1cc4">'
+JAM_TAG = '<meta name="jam-challenge" content="jam-b7dbfc1cc4">\n<meta name="google-site-verification" content="r4knIhEEIJ-4natqRd5o1KOOY9Xxji0tj-V6KaABQ0g">'
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 MAINTAINER = ("@heist_celo", "https://x.com/heist_celo")
 
