@@ -159,7 +159,7 @@ PAGES = [
         "q": "Which AI APIs and developer hosts accept crypto?",
         "a": (f"Can I Pay found {len(crypto)} of {N} services that accept crypto: {names(crypto)}. "
               "OpenRouter takes USDC (with a possible extra processing fee), Vultr takes several coins through BitPay, and DigitalOcean lets you save a crypto wallet. "
-              "OpenAI, Railway, Vercel, GitHub and Hetzner list no crypto option. All of them also take regular cards."),
+              "OpenAI, Railway, GitHub and Hetzner list no crypto option. All of them also take regular cards."),
         "rows": crypto + [BY["openai-api"], BY["github"], BY["hetzner"]],
         "who": "Developers who want to pay with stablecoins or crypto, or who need both crypto and card options in one provider.",
     },
@@ -183,7 +183,7 @@ PAGES = [
     {
         "slug": "vercel",
         "q": "Vercel declined my card. What are my options?",
-        "a": ("Can I Pay found that Vercel takes credit and debit cards only: there is no PayPal, and developers report that prepaid cards are refused. "
+        "a": ("Can I Pay found that Vercel takes credit and debit cards: there is no PayPal, and developers report that prepaid cards are refused. "
               "If your card won't work, hosts with other routes include Cloudflare (PayPal, Apple Pay, Google Pay), Fly.io (prepaid cards can buy credits), "
               "DigitalOcean (PayPal and crypto wallets) and Vultr (PayPal, crypto and Alipay)."),
         "rows": [BY["vercel"], BY["cloudflare"], BY["fly"], BY["digitalocean"], BY["vultr"]],
@@ -227,7 +227,7 @@ FAQ = [
      "No. OpenAI's help center says API credits take only standard credit or debit cards, and prepaid cards are refused.", "openai-api"),
     ("Which AI and dev services take crypto?",
      "OpenRouter takes USDC. Vultr takes crypto through BitPay (BTC, ETH, USDC and more), and DigitalOcean lets you save a crypto wallet. "
-     "OpenAI, Railway, Vercel, GitHub and Hetzner list no crypto option.", "crypto"),
+     "OpenAI, Railway, GitHub and Hetzner list no crypto option.", "crypto"),
     ("I only have a prepaid card. Which hosts still work?",
      "Fly.io lets a prepaid card buy prepaid credits, though not be the saved card. DigitalOcean suggests adding the prepaid card to PayPal "
      "and paying through PayPal. Claude's Team plan accepts prepaid cards.", "prepaid-card"),
