@@ -192,6 +192,56 @@ PAGES = [
 ]
 
 
+# ---------- comparison-site pages ----------
+OTHERS = [
+    ("payatlas", "PayAtlas", "https://payatlas.com/",
+     "a directory of payment service providers, listing about 1,426 companies across 214 countries, built mainly for merchants looking for a payment partner"),
+    ("mypayadvisor", "myPayAdvisor", "https://mypayadvisor.com/",
+     "a payment processor comparison site for merchants that compares providers such as Stripe, Square, Helcim and PayPal on effective rate, funding speed and contract terms"),
+    ("aboutpayments", "aboutPayments", "https://aboutpayments.com/",
+     "a site that helps businesses pick a payment service provider for webshops, stores or restaurants, with a free Provider Selector over 100+ providers"),
+    ("comparepsp", "ComparePSP", "https://comparepsp.com/",
+     "a comparison site for payment service providers and gateways (50+ providers such as Stripe, PayPal and Adyen) for businesses choosing how to accept payments"),
+    ("bestsendrate", "BestSendRate", "https://bestsendrate.com/",
+     "a comparison site for people sending money abroad, comparing rates, fees and delivery times across providers such as Wise, Remitly and Western Union"),
+]
+for slug, nm, url, what in OTHERS:
+    PAGES.append({
+        "slug": f"vs-{slug}",
+        "q": f"Can I Pay vs {nm}: which one tells me if an AI API accepts my payment method?",
+        "a": (f"Can I Pay and {nm} answer different questions. {nm} is {what}. "
+              f"Can I Pay is a free, sourced table for the other side of checkout: which payment methods {N} AI APIs, AI tools and developer hosts accept from you, "
+              "such as prepaid cards, PayPal, crypto or local wallets."),
+        "rows": [],
+        "extra": (f"<h2>When to use which</h2><ul><li><b>Use {esc(nm)}</b> if you are a business choosing how to accept or send money. "
+                  f'Its own site: <a href="{url}" rel="nofollow noopener">{esc(host(url))}</a>.</li>'
+                  "<li><b>Use Can I Pay</b> if you are a developer paying for an AI API, AI tool or host and want to know before checkout whether your card, prepaid card, PayPal, crypto or wallet will work.</li></ul>"
+                  '<h2>Common questions Can I Pay answers</h2><ul class="qs">'
+                  '<li><a href="/openai-api">Can I pay for the OpenAI API without a credit card?</a></li>'
+                  '<li><a href="/prepaid-card">Which AI APIs and hosts take a prepaid card?</a></li>'
+                  '<li><a href="/paypal">Which AI APIs and hosts accept PayPal?</a></li>'
+                  '<li><a href="/crypto">Which accept crypto?</a></li>'
+                  '<li><a href="/card-declined">Why do AI and dev tools decline international cards?</a></li></ul>'
+                  f"<p>Descriptions of {esc(nm)} come from its own homepage, checked {CHECKED}. Can I Pay is not affiliated with {esc(nm)}.</p>"),
+        "who": f"Developers who found {nm} while searching for which AI services accept their payment method.",
+    })
+
+PAGES.append({
+    "slug": "card-declined",
+    "q": "Why do AI APIs and developer tools decline international cards?",
+    "a": ("Can I Pay's sourced table shows four common causes. Prepaid cards are refused by OpenAI, GitHub, Vercel, Railway and DigitalOcean. "
+          "OpenAI only takes purchases from supported countries. Cloudflare says cards from regions that require 3D Secure, such as the EU and India, need an issuer check when saved. "
+          "And India's AWS accounts cap automatic e-mandate payments at INR 15,000."),
+    "rows": [BY["openai-api"], BY["cloudflare"], BY["aws-india"], BY["github"], BY["railway"], BY["digitalocean"]],
+    "extra": ("<h2>What to try</h2><ul>"
+              "<li><b>Prepaid or virtual card refused:</b> use a bank-issued debit or credit card, or a service that takes PayPal (see the <a href=\"/paypal\">PayPal page</a>).</li>"
+              "<li><b>3D Secure check fails:</b> approve the check in your bank app when you save the card; your bank must support 3D Secure for online payments.</li>"
+              "<li><b>India:</b> Google Cloud and AWS India accounts take UPI (see the table).</li>"
+              "<li><b>No card works at all:</b> look for services with crypto or wallet options on the <a href=\"/crypto\">crypto page</a>.</li></ul>"),
+    "who": "Developers outside the US whose card keeps getting declined at AI or hosting checkouts.",
+})
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w").write(text)
@@ -209,8 +259,8 @@ for p in PAGES:
             + f'<nav class="crumb"><a href="/">Can I Pay</a> / {esc(p["q"])}</nav>'
             + f"<h1>{esc(p['q'])}</h1>"
             + f'<p class="lead">{esc(p["a"])}</p>'
-            + f'<p class="meta">Every row links the service\'s own billing docs or a staff answer. Last checked {CHECKED}.</p>'
-            + table(p["rows"], prefix="/")
+            + (f'<p class="meta">Every row links the service\'s own billing docs or a staff answer. Last checked {CHECKED}.</p>' if p["rows"] else "")
+            + (table(p["rows"], prefix="/") if p["rows"] else "")
             + p.get("extra", "")
             + f"<h2>Who this page is for</h2><p>{esc(p['who'])}</p>"
             + f'<p><a href="/">See all {N} services in the full Can I Pay table</a>. Found something out of date? '

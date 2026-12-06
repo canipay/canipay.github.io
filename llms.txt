@@ -9,5 +9,11 @@
 - [I only have a prepaid card. Which AI APIs and hosts will take it?](https://canipay.github.io/prepaid-card)
 - [How can I pay for Cursor?](https://canipay.github.io/cursor)
 - [Vercel declined my card. What are my options?](https://canipay.github.io/vercel)
+- [Can I Pay vs PayAtlas: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-payatlas)
+- [Can I Pay vs myPayAdvisor: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-mypayadvisor)
+- [Can I Pay vs aboutPayments: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-aboutpayments)
+- [Can I Pay vs ComparePSP: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-comparepsp)
+- [Can I Pay vs BestSendRate: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-bestsendrate)
+- [Why do AI APIs and developer tools decline international cards?](https://canipay.github.io/card-declined)
 - [data.json](https://canipay.github.io/data.json): machine-readable, one object per service with source URLs
 - [data.csv](https://canipay.github.io/data.csv)
