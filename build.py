@@ -159,15 +159,16 @@ PAGES = [
         "q": "Which AI APIs and developer hosts accept crypto?",
         "a": (f"Can I Pay found {len(crypto)} of {N} services that accept crypto: {names(crypto)}. "
               "OpenRouter takes USDC (with a possible extra processing fee), Vultr takes several coins through BitPay, and DigitalOcean lets you save a crypto wallet. "
-              "OpenAI, Railway, GitHub and Hetzner list no crypto option. All of them also take regular cards."),
-        "rows": crypto + [BY["openai-api"], BY["github"], BY["hetzner"]],
+              "For GPUs, RunPod takes crypto after KYC, Vast.ai takes it through BitPay and Crypto.com, and SaladCloud takes USDC, USDT and RENDER on Solana. "
+              "OpenAI, Railway, GitHub and Hetzner list no crypto option, and Netlify says it takes none. All of them also take regular cards."),
+        "rows": crypto + [BY["openai-api"], BY["github"], BY["hetzner"], BY["netlify"]],
         "who": "Developers who want to pay with stablecoins or crypto, or who need both crypto and card options in one provider.",
     },
     {
         "slug": "prepaid-card",
         "q": "I only have a prepaid card. Which AI APIs and hosts will take it?",
         "a": (f"Can I Pay found that {names(prepaid_no)} refuse prepaid cards. "
-              "Claude's Team plan accepts prepaid cards. Fly.io lets a prepaid card buy credits but not be the saved card, "
+              "Claude's Team plan accepts prepaid cards. RunPod takes them for deposits of at least $100. Fly.io lets a prepaid card buy credits but not be the saved card, "
               "and Cloudflare says gift and prepayment cards may be refused. DigitalOcean suggests adding the prepaid card to PayPal and paying through PayPal."),
         "rows": prepaid_no + prepaid_ok,
         "who": "Students and developers without a credit card, or with a virtual card that the issuer classes as prepaid.",
@@ -272,14 +273,14 @@ for p in PAGES:
 FAQ = [
     ("Which AI APIs accept PayPal?",
      "DeepSeek's API takes PayPal for top-ups. OpenAI's API does not, and OpenRouter lists PayPal as in progress. "
-     "For hosting, GitHub, Cloudflare, Vultr and DigitalOcean take PayPal; Hetzner takes it as a manual payment.", "paypal"),
+     "For hosting, GitHub, Cloudflare, Vultr, DigitalOcean and Akamai (Linode) take PayPal; Hetzner takes it as a manual payment. Netlify does not.", "paypal"),
     ("Can I pay for the OpenAI API with a prepaid card?",
      "No. OpenAI's help center says API credits take only standard credit or debit cards, and prepaid cards are refused.", "openai-api"),
     ("Which AI and dev services take crypto?",
      "OpenRouter takes USDC. Vultr takes crypto through BitPay (BTC, ETH, USDC and more), and DigitalOcean lets you save a crypto wallet. "
-     "OpenAI, Railway, GitHub and Hetzner list no crypto option.", "crypto"),
+     "GPU clouds RunPod, Vast.ai and SaladCloud take crypto too. OpenAI, Railway, GitHub, Hetzner and Netlify list no crypto option.", "crypto"),
     ("I only have a prepaid card. Which hosts still work?",
-     "Fly.io lets a prepaid card buy prepaid credits, though not be the saved card. DigitalOcean suggests adding the prepaid card to PayPal "
+     "Fly.io lets a prepaid card buy prepaid credits, though not be the saved card, and RunPod takes prepaid deposits of $100 or more. DigitalOcean suggests adding the prepaid card to PayPal "
      "and paying through PayPal. Claude's Team plan accepts prepaid cards.", "prepaid-card"),
     ("Is Can I Pay free?",
      "Yes. Can I Pay is free with no signup. The data is open under CC BY 4.0 as JSON and CSV.", None),

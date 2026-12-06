@@ -1,8 +1,8 @@
 # Can I Pay
 
-> Can I Pay is a free, sourced table of which payment methods (credit, debit, prepaid cards, PayPal, crypto, bank, local wallets) 16 AI APIs, AI tools and developer hosts accept. Every row links the service's own billing docs or a staff answer. "Not stated" means the source is silent; we don't guess. Last checked 2026-12-06. Data license: CC BY 4.0.
+> Can I Pay is a free, sourced table of which payment methods (credit, debit, prepaid cards, PayPal, crypto, bank, local wallets) 33 AI APIs, AI tools and developer hosts accept. Every row links the service's own billing docs or a staff answer. "Not stated" means the source is silent; we don't guess. Last checked 2026-12-06. Data license: CC BY 4.0.
 
-- [Full table](https://canipay.github.io/): OpenAI API, Anthropic Claude API (Console), Claude Team plan, OpenRouter, DeepSeek API, Google Cloud (incl. Gemini API billing), AWS (India accounts), GitHub (Copilot, Pro, Actions), Cursor, Vercel, Railway, Fly.io, Cloudflare, DigitalOcean, Hetzner and Vultr
+- [Full table](https://canipay.github.io/): OpenAI API, Anthropic Claude API (Console), Claude Team plan, OpenRouter, DeepSeek API, Google Cloud (incl. Gemini API billing), AWS (India accounts), GitHub (Copilot, Pro, Actions), Cursor, Vercel, Railway, Fly.io, Cloudflare, DigitalOcean, Hetzner, Vultr, xAI API (Grok), Groq API, Together AI, Fireworks AI, Perplexity API, ElevenLabs, Hugging Face, Windsurf, Microsoft Azure, Akamai Cloud (Linode), Scaleway, RunPod, Vast.ai, SaladCloud, Lambda Cloud, Netlify and Docker
 - [Can I pay for the OpenAI API without a credit card?](https://canipay.github.io/openai-api)
 - [Which AI APIs and developer hosts accept PayPal?](https://canipay.github.io/paypal)
 - [Which AI APIs and developer hosts accept crypto?](https://canipay.github.io/crypto)
