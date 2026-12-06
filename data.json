@@ -159,10 +159,10 @@
       "crypto": "unknown",
       "bank": "unknown",
       "wallets": "yes",
-      "note": "Cursor plans now bill through The X Subscription, which takes cards, Apple Pay, Google Pay, Link and Alipay. Some methods only show in certain countries.",
+      "note": "Cursor plans now bill through The X Subscription, which takes cards, Apple Pay, Google Pay, Link and Alipay (some only in certain countries). Legacy plans billed on cursor.com still use Stripe; App Store and Google Play purchases are billed by Apple or Google.",
       "source": "https://docs.grok.com/x-subscription/payment-methods.md",
       "workaround": "",
-      "source2": "https://forum.cursor.com/t/need-alipay-or-wechat-pay/75111"
+      "source2": "https://docs.grok.com/build/agents-window/help/account-and-billing/billing"
     },
     {
       "id": "vercel",
@@ -177,8 +177,9 @@
       "wallets": "no",
       "note": "Credit and debit cards only; PayPal is not supported (community answer). Prepaid cards are reported as refused.",
       "source": "https://community.vercel.com/t/payment-method/24016",
-      "workaround": "Community-reported: check the Pro billing FAQ before you rely on it.",
-      "source2": "https://community.vercel.com/t/subject-request-to-support-prepaid-cards-for-vercel-pro-african-developers/1000000495"
+      "workaround": "",
+      "source2": "https://community.vercel.com/t/subject-request-to-support-prepaid-cards-for-vercel-pro-african-developers/1000000495",
+      "community": true
     },
     {
       "id": "railway",
@@ -194,7 +195,8 @@
       "note": "Only credit cards for plan subscriptions; custom invoicing on Enterprise. Users report prepaid cards fail with \"Prepaid cards can't be used for subscriptions.\"",
       "source": "https://docs.railway.com/pricing/faqs",
       "workaround": "",
-      "source2": "https://station.railway.com/community/no-credit-card-access-only-prepaid-car-b8a20a9b"
+      "source2": "https://station.railway.com/community/no-credit-card-access-only-prepaid-car-b8a20a9b",
+      "community": true
     },
     {
       "id": "fly",
@@ -210,7 +212,8 @@
       "note": "A credit card or Stripe Link must be on file. Prepaid cards cannot be the saved method but can buy credits. Staff: no PayPal (Stripe limits); invoices and other methods only above about $2,500/month.",
       "source": "https://docs.fly.io/about/billing",
       "workaround": "Buy prepaid credits with a prepaid card.",
-      "source2": "https://community.fly.io/t/paypal-as-payment-option/4383"
+      "source2": "https://community.fly.io/t/paypal-as-payment-option/4383",
+      "community": true
     },
     {
       "id": "cloudflare",

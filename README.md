@@ -16,4 +16,4 @@ Values: `yes`, `no`, `partial` (accepted with limits, see the note), `unknown` (
 
 Open an issue or pull request that edits `data.json` and links the page that proves the change. Rows without a source link aren't merged.
 
-Not affiliated with any listed service. No paid placements.
+Maintained by @heist_celo. Not affiliated with any listed service. No paid placements. Data licensed CC BY 4.0 (see LICENSE).

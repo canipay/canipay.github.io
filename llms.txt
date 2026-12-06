@@ -1,0 +1,13 @@
+# Can I Pay
+
+> Can I Pay is a free, sourced table of which payment methods (credit, debit, prepaid cards, PayPal, crypto, bank, local wallets) 16 AI APIs, AI tools and developer hosts accept. Every row links the service's own billing docs or a staff answer. "Not stated" means the source is silent; we don't guess. Last checked 2026-12-06. Data license: CC BY 4.0.
+
+- [Full table](https://canipay.github.io/): OpenAI API, Anthropic Claude API (Console), Claude Team plan, OpenRouter, DeepSeek API, Google Cloud (incl. Gemini API billing), AWS (India accounts), GitHub (Copilot, Pro, Actions), Cursor, Vercel, Railway, Fly.io, Cloudflare, DigitalOcean, Hetzner and Vultr
+- [Can I pay for the OpenAI API without a credit card?](https://canipay.github.io/openai-api)
+- [Which AI APIs and developer hosts accept PayPal?](https://canipay.github.io/paypal)
+- [Which AI APIs and developer hosts accept crypto?](https://canipay.github.io/crypto)
+- [I only have a prepaid card. Which AI APIs and hosts will take it?](https://canipay.github.io/prepaid-card)
+- [How can I pay for Cursor?](https://canipay.github.io/cursor)
+- [Vercel declined my card. What are my options?](https://canipay.github.io/vercel)
+- [data.json](https://canipay.github.io/data.json): machine-readable, one object per service with source URLs
+- [data.csv](https://canipay.github.io/data.csv)
