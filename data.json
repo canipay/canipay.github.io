@@ -77,13 +77,13 @@
       "name": "OpenRouter",
       "category": "AI API",
       "credit": "yes",
-      "debit": "yes",
+      "debit": "unknown",
       "prepaid": "unknown",
       "paypal": "no",
       "crypto": "partial",
-      "bank": "partial",
+      "bank": "unknown",
       "wallets": "partial",
-      "note": "Major credit cards, Alipay and USDC. PayPal is listed as in progress. Crypto purchases can carry an extra processing fee. Enterprise can pay by invoice.",
+      "note": "Major credit cards, Alipay and USDC. PayPal is listed as in progress. Crypto purchases can carry an extra processing fee.",
       "source": "https://openrouter.ai/support",
       "workaround": "USDC is the only crypto option."
     },
@@ -145,7 +145,7 @@
       "bank": "partial",
       "wallets": "unknown",
       "note": "Credit card or PayPal for personal and unmanaged accounts. Prepaid credit and debit cards are not accepted. Invoice and ACH are for managed accounts only.",
-      "source": "https://docs.github.com/en/enterprise-server@3.23/billing/reference/supported-payment-methods",
+      "source": "https://docs.github.com/en/billing/reference/supported-payment-methods",
       "workaround": "PayPal is the non-card route."
     },
     {
@@ -153,16 +153,16 @@
       "name": "Cursor",
       "category": "Dev tool",
       "credit": "yes",
-      "debit": "yes",
+      "debit": "unknown",
       "prepaid": "unknown",
-      "paypal": "no",
+      "paypal": "unknown",
       "crypto": "unknown",
       "bank": "unknown",
-      "wallets": "partial",
-      "note": "Cards through Stripe. Alipay was added for subscription checkout. The newer X Subscription takes cards, Apple Pay, Google Pay and Link, and not Alipay.",
-      "source": "https://forum.cursor.com/t/need-alipay-or-wechat-pay/75111",
+      "wallets": "yes",
+      "note": "Cursor plans now bill through The X Subscription, which takes cards, Apple Pay, Google Pay, Link and Alipay. Some methods only show in certain countries.",
+      "source": "https://docs.grok.com/x-subscription/payment-methods.md",
       "workaround": "",
-      "source2": "https://docs.x.ai/x-subscription/payment-methods.md"
+      "source2": "https://forum.cursor.com/t/need-alipay-or-wechat-pay/75111"
     },
     {
       "id": "vercel",
@@ -185,15 +185,16 @@
       "name": "Railway",
       "category": "Hosting",
       "credit": "yes",
-      "debit": "partial",
+      "debit": "unknown",
       "prepaid": "no",
       "paypal": "no",
       "crypto": "no",
       "bank": "partial",
       "wallets": "no",
-      "note": "Only credit cards for plan subscriptions; custom invoicing on Enterprise. Staff say some debit cards work depending on the issuer.",
+      "note": "Only credit cards for plan subscriptions; custom invoicing on Enterprise. Users report prepaid cards fail with \"Prepaid cards can't be used for subscriptions.\"",
       "source": "https://docs.railway.com/pricing/faqs",
-      "workaround": ""
+      "workaround": "",
+      "source2": "https://station.railway.com/community/no-credit-card-access-only-prepaid-car-b8a20a9b"
     },
     {
       "id": "fly",
@@ -203,12 +204,13 @@
       "debit": "unknown",
       "prepaid": "partial",
       "paypal": "no",
-      "crypto": "no",
+      "crypto": "unknown",
       "bank": "partial",
       "wallets": "partial",
-      "note": "A credit card or Stripe Link must be on file. Prepaid cards can't be the saved method but can buy prepaid credits. Invoices and other methods only above about $2,500/month (staff).",
-      "source": "https://fly.io/docs/about/billing/",
-      "workaround": "Buy prepaid credits with a prepaid card."
+      "note": "A credit card or Stripe Link must be on file. Prepaid cards cannot be the saved method but can buy credits. Staff: no PayPal (Stripe limits); invoices and other methods only above about $2,500/month.",
+      "source": "https://docs.fly.io/about/billing",
+      "workaround": "Buy prepaid credits with a prepaid card.",
+      "source2": "https://community.fly.io/t/paypal-as-payment-option/4383"
     },
     {
       "id": "cloudflare",
@@ -221,9 +223,10 @@
       "crypto": "no",
       "bank": "partial",
       "wallets": "yes",
-      "note": "Visa, Mastercard, Amex, Discover, UnionPay, PayPal, Apple Pay, Google Pay and Link. Instant bank payments via Link for US self-serve accounts. Gift and prepaid cards may be refused.",
+      "note": "Visa, Mastercard, Amex, Discover, UnionPay, PayPal, Apple Pay, Google Pay and Link. Instant bank payments via Link for US self-serve accounts. Cards from regions that require 3D Secure (for example the EU and India) need an issuer check when saved. Gift and prepayment cards may be refused.",
       "source": "https://developers.cloudflare.com/billing/get-started/update-billing-info/",
-      "workaround": "PayPal works as primary or backup."
+      "workaround": "PayPal works as primary or backup.",
+      "source2": "https://developers.cloudflare.com/billing/understand/billing-policy/"
     },
     {
       "id": "digitalocean",
@@ -238,7 +241,8 @@
       "wallets": "partial",
       "note": "Cards, saved crypto wallets and third-party providers. PayPal, Google Pay and Apple Pay for one-time payments; PayPal needs a small prepayment. ACH for qualifying US customers. Prepaid cards refused.",
       "source": "https://docs.digitalocean.com/products/billing/pay-bills/",
-      "workaround": "Add a prepaid card to PayPal and pay through PayPal."
+      "workaround": "Add a prepaid card to PayPal and pay through PayPal.",
+      "source2": "https://docs.digitalocean.com/support/why-was-my-card-declined"
     },
     {
       "id": "hetzner",
@@ -260,13 +264,13 @@
       "name": "Vultr",
       "category": "Cloud",
       "credit": "yes",
-      "debit": "unknown",
+      "debit": "yes",
       "prepaid": "unknown",
       "paypal": "yes",
       "crypto": "yes",
       "bank": "unknown",
       "wallets": "yes",
-      "note": "Major cards, crypto through BitPay, PayPal, Alipay and UnionPay.",
+      "note": "Visa, Mastercard, Amex, Discover and JCB credit and debit cards; crypto through BitPay (BTC, ETH, USDC and more); PayPal, Alipay and UnionPay.",
       "source": "https://docs.vultr.com/support/platform/billing/what-payment-methods-do-you-accept",
       "workaround": "One of the few hosts with direct crypto."
     }

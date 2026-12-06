@@ -117,7 +117,7 @@ a{{color:#1d4ed8}}
 <h3>Can I pay for the OpenAI API with a prepaid card?</h3>
 <p>No. OpenAI's help center says API credits take only standard credit or debit cards, and prepaid cards are refused.</p>
 <h3>Which AI and dev services take crypto?</h3>
-<p>OpenRouter takes USDC. Vultr takes crypto through BitPay, and DigitalOcean lets you save a crypto wallet. OpenAI, Railway, Vercel, GitHub and Hetzner list no crypto option.</p>
+<p>OpenRouter takes USDC. Vultr takes crypto through BitPay (BTC, ETH, USDC and more), and DigitalOcean lets you save a crypto wallet. OpenAI, Railway, Vercel, GitHub and Hetzner list no crypto option.</p>
 <h3>I only have a prepaid card. Which hosts still work?</h3>
 <p>Fly.io lets a prepaid card buy prepaid credits, though not be the saved card. DigitalOcean suggests adding the prepaid card to PayPal and paying through PayPal. Claude's Team plan accepts prepaid cards.</p>
 </section>
