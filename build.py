@@ -190,6 +190,73 @@ PAGES = [
         "rows": [BY["vercel"], BY["cloudflare"], BY["fly"], BY["digitalocean"], BY["vultr"]],
         "who": "Developers in countries where international cards are often declined, such as Nigeria, India or Pakistan.",
     },
+    {
+        "slug": "claude-api",
+        "q": "How can I pay for the Claude API?",
+        "a": ("According to Can I Pay's check of Anthropic's help center, Claude API usage is paid with prepaid credits bought by card in the Claude Console, "
+              "and monthly invoicing is only available through Anthropic sales. Anthropic's API billing page doesn't say whether debit, prepaid cards, PayPal or crypto work. "
+              "Claude's Team plan is different: it takes credit, debit and prepaid cards, but not ACH bank transfers. OpenRouter, which also serves Claude models, takes Alipay and USDC."),
+        "rows": [BY["anthropic-api"], BY["claude-team"], BY["openrouter"]],
+        "who": "Developers buying Claude API credits for the first time, or whose card was declined in the Claude Console.",
+    },
+    {
+        "slug": "deepseek-api",
+        "q": "How can I pay for the DeepSeek API?",
+        "a": ("According to Can I Pay's check of DeepSeek's FAQ, DeepSeek API balances are topped up online with PayPal, a bank card, Alipay or WeChat Pay. "
+              "The options shown can depend on your account's region, and DeepSeek lists no crypto option. That makes it one of the few AI APIs you can pay for without a card."),
+        "rows": [BY["deepseek"], BY["openrouter"], BY["openai-api"]],
+        "who": "Developers who want PayPal, Alipay or WeChat Pay instead of a card for an AI API.",
+    },
+    {
+        "slug": "openrouter",
+        "q": "How can I pay for OpenRouter?",
+        "a": ("According to Can I Pay's check of OpenRouter's support page, OpenRouter takes major credit cards, Alipay and USDC. "
+              "Crypto purchases can carry an extra processing fee, USDC is the only coin, and PayPal is listed as in progress, so it isn't available yet."),
+        "rows": [BY["openrouter"], BY["deepseek"]],
+        "who": "Developers who want one balance for many AI models and need a non-card route such as Alipay or USDC.",
+    },
+    {
+        "slug": "runpod",
+        "q": "How can I pay for RunPod?",
+        "a": ("According to Can I Pay's check of RunPod's billing docs, RunPod takes cards through Stripe and crypto through integrated processors after KYC. "
+              "Prepaid cards should deposit at least $100 per transaction, and business invoicing over $5,000 can be paid by ACH, wire or card. Auto-pay needs a card."),
+        "rows": [BY["runpod"], BY["vast-ai"], BY["salad"]],
+        "who": "Developers renting GPUs who want to pay with crypto or a prepaid card.",
+    },
+    {
+        "slug": "github",
+        "q": "How can I pay for GitHub Copilot or GitHub Pro?",
+        "a": ("According to Can I Pay's check of GitHub's docs, personal and unmanaged GitHub accounts pay by credit card or PayPal. "
+              "Prepaid credit and debit cards are not accepted, GitHub lists no crypto option, and invoice or ACH billing is only for managed accounts."),
+        "rows": [BY["github"], BY["cursor"], BY["windsurf"]],
+        "who": "Developers paying for Copilot or GitHub Pro whose card is prepaid or keeps getting declined.",
+    },
+    {
+        "slug": "upi-india",
+        "q": "Which AI and cloud services accept UPI in India?",
+        "a": ("Can I Pay found four services that list UPI for Indian customers: Google Cloud (paying in INR), AWS India accounts (for invoices, alongside netbanking and RuPay cards), "
+              "Microsoft Azure (pay-as-you-go accounts, alongside NetBanking) and ElevenLabs. Hugging Face doesn't accept credit cards issued in India yet."),
+        "rows": [BY["google-cloud"], BY["aws-india"], BY["azure"], BY["elevenlabs"], BY["huggingface"]],
+        "who": "Developers in India whose card is blocked for international payments, or who would rather pay by UPI.",
+    },
+    {
+        "slug": "without-credit-card",
+        "q": "Which AI APIs can I pay for without a credit card?",
+        "a": ("Can I Pay found several AI APIs and GPU clouds with a non-card route: DeepSeek takes PayPal, Alipay and WeChat Pay; OpenRouter takes Alipay and USDC; "
+              "Groq takes US bank accounts and SEPA direct debit; xAI takes bank transfer for prepaid credits; and RunPod, Vast.ai and SaladCloud take crypto. "
+              "The OpenAI API takes a regular bank debit card, but not prepaid cards, PayPal or crypto."),
+        "rows": [BY["deepseek"], BY["openrouter"], BY["groq"], BY["xai-api"], BY["runpod"], BY["vast-ai"], BY["salad"], BY["openai-api"]],
+        "who": "Students and developers without a credit card, or whose card is refused abroad.",
+    },
+    {
+        "slug": "gpu-clouds",
+        "q": "Which GPU clouds accept crypto or prepaid cards?",
+        "a": ("Can I Pay found that RunPod takes crypto after KYC and prepaid cards for deposits of $100 or more, Vast.ai takes crypto through BitPay and Crypto.com, "
+              "and SaladCloud takes USDC, USDT and RENDER on Solana. Lambda requires a credit card and places a $10 pre-authorization to check it. "
+              "In all three crypto clouds, automatic top-ups still need a card."),
+        "rows": [BY["runpod"], BY["vast-ai"], BY["salad"], BY["lambda"]],
+        "who": "Developers renting GPUs who don't want to, or can't, use a credit card.",
+    },
 ]
 
 
@@ -290,11 +357,17 @@ faq_html = "".join(
     f"<h3>{esc(q)}</h3><p>{esc(a)}" + (f' <a href="/{slug}">More</a>' if slug else "") + "</p>" for q, a, slug in FAQ)
 qlinks = "".join(f'<li><a href="/{p["slug"]}">{esc(p["q"])}</a></li>' for p in PAGES)
 home_ld = {"@context": "https://schema.org", "@graph": [
-    {"@type": "WebSite", "name": "Can I Pay", "url": SITE + "/"},
+    {"@type": "Organization", "@id": SITE + "/#org", "name": "Can I Pay",
+     "alternateName": ["Can I Pay (canipay.github.io)", "canipay", "AI API payment methods table"],
+     "url": SITE + "/", "description": "Open data on which payment methods AI APIs and developer hosts accept. Not affiliated with CanPay, the cannabis debit app.",
+     "sameAs": ["https://github.com/canipay", "https://github.com/canipay/canipay.github.io",
+                "https://huggingface.co/datasets/SAFWAAN/canipay",
+                "https://dev.to/safwaankira/which-payment-methods-do-ai-apis-and-dev-hosts-accept-33-services-each-sourced-5gao"]},
+    {"@type": "WebSite", "name": "Can I Pay", "alternateName": "Can I Pay (canipay.github.io)", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
     {"@type": "Dataset", "name": "Can I Pay: which payment methods AI APIs and dev tools accept",
      "description": f"Which payment methods {N} AI APIs, AI tools and developer hosts accept: credit, debit and prepaid cards, PayPal, crypto, bank and local wallets. Every row links the service's own billing docs or a staff answer.",
      "url": SITE + "/", "dateModified": CHECKED, "isAccessibleForFree": True, "license": LICENSE_URL,
-     "creator": {"@type": "Organization", "name": "Can I Pay", "url": "https://github.com/canipay"},
+     "creator": {"@id": SITE + "/#org"},
      "distribution": [
          {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data.json"},
          {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data.csv"}],
@@ -314,6 +387,8 @@ home = (head("Can I Pay: which payment methods AI APIs and dev tools accept",
         + f'<li><b>Crypto accepted (some with limits)</b><span>{esc(names(crypto))}</span></li></ul>'
         + f'<div class="bar" role="group" aria-label="Show services that accept">Show services that accept: {heads}<button type="button" data-f="">All</button></div>'
         + table(SV)
+        + '<section><h2>Who Can I Pay is for</h2><p>Can I Pay is for <b>buyers</b>: developers checking whether an AI API, AI tool or host will take their card, PayPal, crypto or local wallet. '
+          'It is not a directory of payment providers for merchants (sites like PayAtlas or ComparePSP cover that), and it is not affiliated with CanPay, the cannabis debit app.</p></section>'
         + f'<section><h2>Answers by question</h2><ul class="qs">{qlinks}</ul></section>'
         + f"<section><h2>Common questions</h2>{faq_html}</section>"
         + "<section><h2>How this is checked</h2><p>Each row comes from the service's own docs, help center or a staff reply, linked in the row. "
@@ -337,7 +412,7 @@ with open("data.csv", "w", newline="") as f:
         w.writerow([s["id"], s["name"], s["category"], *[s[m] for m in M], s["note"], s["source"],
                     s.get("source2", ""), "yes" if s.get("community") else "", CHECKED])
 
-urls = ["/"] + [f"/{p['slug']}" for p in PAGES] + ["/data.json", "/data.csv"]
+urls = ["/"] + [f"/{p['slug']}" for p in PAGES]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{CHECKED}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
