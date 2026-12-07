@@ -84,7 +84,7 @@
    "bank": "unknown",
    "wallets": "partial",
    "note": "Major credit cards, Alipay and USDC. PayPal is listed as in progress. Crypto purchases can carry an extra processing fee.",
-   "source": "https://openrouter.ai/support",
+   "source": "https://openrouter.ai/docs/faq",
    "workaround": "USDC is the only crypto option."
   },
   {
@@ -173,14 +173,13 @@
    "debit": "yes",
    "prepaid": "no",
    "paypal": "no",
-   "crypto": "unknown",
-   "bank": "unknown",
-   "wallets": "unknown",
-   "note": "Credit and debit cards only; PayPal is not supported (community answer). Prepaid cards are reported as refused.",
-   "source": "https://community.vercel.com/t/payment-method/24016",
-   "workaround": "",
-   "source2": "https://community.vercel.com/t/subject-request-to-support-prepaid-cards-for-vercel-pro-african-developers/1000000495",
-   "community": true
+   "crypto": "no",
+   "bank": "partial",
+   "wallets": "no",
+   "note": "Pro plan: credit or debit card only; gift cards, prepaid cards, EBT cards and some virtual cards are invalid. No PayPal. Enterprise plans can pay by credit card or ACH/wire.",
+   "source": "https://vercel.com/docs/plans/pro-plan/billing",
+   "workaround": "Use a bank-issued credit or debit card; ACH/wire needs an Enterprise plan.",
+   "source2": "https://vercel.com/docs/plans/enterprise/billing"
   },
   {
    "id": "railway",
@@ -224,13 +223,14 @@
    "debit": "unknown",
    "prepaid": "partial",
    "paypal": "yes",
-   "crypto": "unknown",
+   "crypto": "yes",
    "bank": "partial",
    "wallets": "yes",
-   "note": "Visa, Mastercard, Amex, Discover, UnionPay, PayPal, Apple Pay, Google Pay and Link. Instant bank payments via Link for US self-serve accounts. Cards from regions that require 3D Secure (for example the EU and India) need an issuer check when saved. Gift and prepayment cards may be refused.",
+   "note": "Visa, Mastercard, Amex, Discover, UnionPay, PayPal, Apple Pay, Google Pay and Link. Instant bank payments via Link for US self-serve accounts. Cards from regions that require 3D Secure (for example the EU and India) need an issuer check when saved. Gift and prepayment cards may be refused. USDC stablecoin payments work at checkout for one-time and recurring charges, including usage-based products.",
    "source": "https://developers.cloudflare.com/billing/get-started/update-billing-info/",
    "workaround": "PayPal works as primary or backup.",
-   "source2": "https://developers.cloudflare.com/billing/understand/billing-policy/"
+   "source2": "https://developers.cloudflare.com/billing/understand/billing-policy/",
+   "source3": "https://developers.cloudflare.com/billing/payment-methods/stablecoin-payments/"
   },
   {
    "id": "digitalocean",
@@ -259,9 +259,10 @@
    "crypto": "no",
    "bank": "yes",
    "wallets": "no",
-   "note": "Visa, Mastercard, Amex and UnionPay. SEPA direct debit for EUR accounts, bank transfer, and PayPal as a manual payment. Apple Pay is not accepted. Not every option is offered in every country.",
+   "note": "Visa, Mastercard, Amex and UnionPay. SEPA direct debit for EUR accounts, bank transfer, and PayPal as a manual payment. Not every option is offered in every country. Hetzner says it accepts no other forms of payment, even ones linked to a credit card, such as Apple Pay.",
    "source": "https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview",
-   "workaround": ""
+   "workaround": "",
+   "source2": "https://docs.hetzner.com/accounts-panel/accounts/payment-faq"
   },
   {
    "id": "vultr",
@@ -272,11 +273,12 @@
    "prepaid": "unknown",
    "paypal": "yes",
    "crypto": "yes",
-   "bank": "unknown",
+   "bank": "partial",
    "wallets": "yes",
-   "note": "Visa, Mastercard, Amex, Discover and JCB credit and debit cards; crypto through BitPay (BTC, ETH, USDC and more); PayPal, Alipay and UnionPay.",
+   "note": "Visa, Mastercard, Amex, Discover and JCB credit and debit cards; crypto through BitPay (BTC, ETH, USDC and more); PayPal, Alipay and UnionPay. Wire transfer and ACH are arranged with Vultr billing; gift codes also work.",
    "source": "https://docs.vultr.com/support/platform/billing/what-payment-methods-do-you-accept",
-   "workaround": "One of the few hosts with direct crypto."
+   "workaround": "One of the few hosts with direct crypto.",
+   "source2": "https://docs.vultr.com/platform/billing/make-account-payments"
   },
   {
    "id": "xai-api",
@@ -496,15 +498,16 @@
    "name": "Lambda Cloud",
    "category": "Cloud",
    "credit": "yes",
-   "debit": "unknown",
-   "prepaid": "unknown",
-   "paypal": "unknown",
-   "crypto": "unknown",
-   "bank": "unknown",
-   "wallets": "unknown",
-   "note": "A credit card is required before launching anything; Lambda places a $10 pre-authorization to check it.",
-   "source": "https://docs.lambda.ai/public-cloud/manage-billing/",
-   "workaround": "None listed beyond a card."
+   "debit": "no",
+   "prepaid": "no",
+   "paypal": "no",
+   "crypto": "no",
+   "bank": "no",
+   "wallets": "no",
+   "note": "Lambda only accepts major credit cards; debit and prepaid cards are refused. A credit card is required before launching anything, with a $10 pre-authorization to check it.",
+   "source": "https://docs.lambda.ai/public-cloud/on-demand/billing",
+   "workaround": "None: a credit card is required.",
+   "source2": "https://docs.lambda.ai/public-cloud/manage-billing/"
   },
   {
    "id": "netlify",

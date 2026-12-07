@@ -110,6 +110,8 @@ def row(s, prefix=""):
     srcs = f'<a href="{esc(s["source"])}" rel="nofollow noopener">{esc(host(s["source"]))}</a>'
     if s.get("source2"):
         srcs += f', <a href="{esc(s["source2"])}" rel="nofollow noopener">{esc(host(s["source2"]))}</a>'
+    if s.get("source3"):
+        srcs += f', <a href="{esc(s["source3"])}" rel="nofollow noopener">{esc(host(s["source3"]))}</a>'
     extra = f' {esc(s["workaround"])}' if s.get("workaround") else ""
     comm = '<span class="tag">community-reported</span>' if s.get("community") else ""
     return (f'<tr id="{s["id"]}"><th scope="row"><a href="{prefix}#{s["id"]}">{esc(s["name"])}</a>'
@@ -158,7 +160,7 @@ PAGES = [
         "slug": "crypto",
         "q": "Which AI APIs and developer hosts accept crypto?",
         "a": (f"Can I Pay found {len(crypto)} of {N} services that accept crypto: {names(crypto)}. "
-              "OpenRouter takes USDC (with a possible extra processing fee), Vultr takes several coins through BitPay, and DigitalOcean lets you save a crypto wallet. "
+              "OpenRouter takes USDC (with a possible extra processing fee), Vultr takes several coins through BitPay, Cloudflare takes USDC at checkout, and DigitalOcean lets you save a crypto wallet. "
               "For GPUs, RunPod takes crypto after KYC, Vast.ai takes it through BitPay and Crypto.com, and SaladCloud takes USDC, USDT and RENDER on Solana. "
               "OpenAI, Railway, GitHub and Hetzner list no crypto option, and Netlify says it takes none. All of them also take regular cards."),
         "rows": crypto + [BY["openai-api"], BY["github"], BY["hetzner"], BY["netlify"]],
@@ -184,7 +186,7 @@ PAGES = [
     {
         "slug": "vercel",
         "q": "Vercel declined my card. What are my options?",
-        "a": ("Can I Pay found that Vercel takes credit and debit cards: there is no PayPal, and developers report that prepaid cards are refused. "
+        "a": ("According to Can I Pay's check of Vercel's billing docs, the Pro plan takes credit or debit cards only: prepaid cards, gift cards and some virtual cards are refused, and there is no PayPal. "
               "If your card won't work, hosts with other routes include Cloudflare (PayPal, Apple Pay, Google Pay), Fly.io (prepaid cards can buy credits), "
               "DigitalOcean (PayPal and crypto wallets) and Vultr (PayPal, crypto and Alipay)."),
         "rows": [BY["vercel"], BY["cloudflare"], BY["fly"], BY["digitalocean"], BY["vultr"]],
@@ -252,7 +254,7 @@ PAGES = [
         "slug": "gpu-clouds",
         "q": "Which GPU clouds accept crypto or prepaid cards?",
         "a": ("Can I Pay found that RunPod takes crypto after KYC and prepaid cards for deposits of $100 or more, Vast.ai takes crypto through BitPay and Crypto.com, "
-              "and SaladCloud takes USDC, USDT and RENDER on Solana. Lambda requires a credit card and places a $10 pre-authorization to check it. "
+              "and SaladCloud takes USDC, USDT and RENDER on Solana. Lambda only accepts major credit cards, refuses debit and prepaid cards, and places a $10 pre-authorization to check the card. "
               "In all three crypto clouds, automatic top-ups still need a card."),
         "rows": [BY["runpod"], BY["vast-ai"], BY["salad"], BY["lambda"]],
         "who": "Developers renting GPUs who don't want to, or can't, use a credit card.",
@@ -344,7 +346,7 @@ FAQ = [
     ("Can I pay for the OpenAI API with a prepaid card?",
      "No. OpenAI's help center says API credits take only standard credit or debit cards, and prepaid cards are refused.", "openai-api"),
     ("Which AI and dev services take crypto?",
-     "OpenRouter takes USDC. Vultr takes crypto through BitPay (BTC, ETH, USDC and more), and DigitalOcean lets you save a crypto wallet. "
+     "OpenRouter takes USDC. Vultr takes crypto through BitPay (BTC, ETH, USDC and more), Cloudflare takes USDC, and DigitalOcean lets you save a crypto wallet. "
      "GPU clouds RunPod, Vast.ai and SaladCloud take crypto too. OpenAI, Railway, GitHub, Hetzner and Netlify list no crypto option.", "crypto"),
     ("I only have a prepaid card. Which hosts still work?",
      "Fly.io lets a prepaid card buy prepaid credits, though not be the saved card, and RunPod takes prepaid deposits of $100 or more. DigitalOcean suggests adding the prepaid card to PayPal "
@@ -407,10 +409,10 @@ write("index.html", home)
 # ---------- data + crawl files ----------
 with open("data.csv", "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["id", "name", "category", *M, "note", "source", "source2", "community_reported", "checked"])
+    w.writerow(["id", "name", "category", *M, "note", "source", "source2", "source3", "community_reported", "checked"])
     for s in SV:
         w.writerow([s["id"], s["name"], s["category"], *[s[m] for m in M], s["note"], s["source"],
-                    s.get("source2", ""), "yes" if s.get("community") else "", CHECKED])
+                    s.get("source2", ""), s.get("source3", ""), "yes" if s.get("community") else "", CHECKED])
 
 urls = ["/"] + [f"/{p['slug']}" for p in PAGES]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
