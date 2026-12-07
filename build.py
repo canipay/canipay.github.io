@@ -227,7 +227,7 @@ PAGES = [
         "slug": "github",
         "q": "How can I pay for GitHub Copilot or GitHub Pro?",
         "a": ("According to Can I Pay's check of GitHub's docs, personal and unmanaged GitHub accounts pay by credit card or PayPal. "
-              "Prepaid credit and debit cards are not accepted, GitHub lists no crypto option, and invoice or ACH billing is only for managed accounts."),
+              "Prepaid cards (credit or debit) are not accepted, GitHub lists no crypto option, and invoice or ACH billing is only for managed accounts."),
         "rows": [BY["github"], BY["cursor"], BY["windsurf"]],
         "who": "Developers paying for Copilot or GitHub Pro whose card is prepaid or keeps getting declined.",
     },
