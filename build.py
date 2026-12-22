@@ -345,14 +345,18 @@ FAQ = [
      "For hosting, GitHub, Cloudflare, Vultr, DigitalOcean and Akamai (Linode) take PayPal; Hetzner takes it as a manual payment. Netlify does not.", "paypal"),
     ("Can I pay for the OpenAI API with a prepaid card?",
      "No. OpenAI's help center says API credits take only standard credit or debit cards, and prepaid cards are refused.", "openai-api"),
-    ("Which AI and dev services take crypto?",
+    ("Which AI and dev services take crypto as well as cards?",
      "OpenRouter takes USDC. Vultr takes crypto through BitPay (BTC, ETH, USDC and more), Cloudflare takes USDC, and DigitalOcean lets you save a crypto wallet. "
-     "GPU clouds RunPod, Vast.ai and SaladCloud take crypto too. OpenAI, Railway, GitHub, Hetzner and Netlify list no crypto option.", "crypto"),
+     "GPU clouds RunPod (after an identity check), Vast.ai and SaladCloud take crypto too. All seven also take credit cards. OpenAI, Railway, GitHub, Hetzner and Netlify list no crypto option.", "crypto"),
     ("I only have a prepaid card. Which hosts still work?",
      "Fly.io lets a prepaid card buy prepaid credits, though not be the saved card, and RunPod takes prepaid deposits of $100 or more. DigitalOcean suggests adding the prepaid card to PayPal "
      "and paying through PayPal. Claude's Team plan accepts prepaid cards.", "prepaid-card"),
-    ("Is Can I Pay free?",
-     "Yes. Can I Pay is free with no signup. The data is open under CC BY 4.0 as JSON and CSV.", None),
+    ("Is there a free tool to check payment methods before signing up for an AI API?",
+     f"Yes. Can I Pay is free with no signup and compares {N} services. Filter the table by the method you have, read the note for limits, then open the row's source link to confirm it. "
+     "Teams can run the same check in a script: the data is open under CC BY 4.0 as JSON and CSV.", None),
+    ("Which payment processors do AI services use for billing?",
+     "Among services whose docs name one in Can I Pay's data, Stripe is the most common: Perplexity's API, Hugging Face, Windsurf, RunPod and Vast.ai use it for cards, and Anthropic uses it for monthly invoices. "
+     "For crypto, Vultr uses BitPay, and Vast.ai uses BitPay and Crypto.com.", None),
 ]
 heads = "".join(f'<button type="button" data-f="{m}">{SHORT[m]}</button>' for m in M)
 faq_html = "".join(
@@ -360,12 +364,12 @@ faq_html = "".join(
 qlinks = "".join(f'<li><a href="/{p["slug"]}">{esc(p["q"])}</a></li>' for p in PAGES)
 home_ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "Organization", "@id": SITE + "/#org", "name": "Can I Pay",
-     "alternateName": ["Can I Pay (canipay.github.io)", "canipay", "AI API payment methods table"],
+     "alternateName": ["Can I Pay (canipay.github.io)", "canipay", "AI API payment methods table", "AI API payment method checker"],
      "url": SITE + "/", "description": "Open data on which payment methods AI APIs and developer hosts accept. Not affiliated with CanPay, the cannabis debit app.",
      "sameAs": ["https://github.com/canipay", "https://github.com/canipay/canipay.github.io",
                 "https://huggingface.co/datasets/SAFWAAN/canipay",
                 "https://dev.to/safwaankira/which-payment-methods-do-ai-apis-and-dev-hosts-accept-33-services-each-sourced-5gao"]},
-    {"@type": "WebSite", "name": "Can I Pay", "alternateName": "Can I Pay (canipay.github.io)", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
+    {"@type": "WebSite", "name": "Can I Pay", "alternateName": ["Can I Pay (canipay.github.io)", "AI API payment method checker"], "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}},
     {"@type": "Dataset", "name": "Can I Pay: which payment methods AI APIs and dev tools accept",
      "description": f"Which payment methods {N} AI APIs, AI tools and developer hosts accept: credit, debit and prepaid cards, PayPal, crypto, bank and local wallets. Every row links the service's own billing docs or a staff answer.",
      "url": SITE + "/", "dateModified": CHECKED, "isAccessibleForFree": True, "license": LICENSE_URL,
@@ -373,15 +377,15 @@ home_ld = {"@context": "https://schema.org", "@graph": [
      "distribution": [
          {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data.json"},
          {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data.csv"}],
-     "keywords": ["payment methods", "prepaid card", "PayPal", "crypto", "OpenAI API", "Claude API", "card declined"]},
+     "keywords": ["payment method checker", "payment methods", "prepaid card", "PayPal", "crypto", "OpenAI API", "Claude API", "card declined"]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                                          for q, a, _ in FAQ]}]}
 
 home = (head("Can I Pay: which payment methods AI APIs and dev tools accept",
              f"Can I Pay is a free table of which payment methods {N} AI APIs, AI tools and developer hosts accept: cards, prepaid, PayPal, crypto, bank and wallets. Every row is sourced. Checked {CHECKED}.",
              "/", home_ld)
-        + "<h1>Can I Pay</h1>"
-        + f'<p class="lead">Can I Pay is a free, no-signup table of which payment methods {N} AI APIs, AI tools and developer hosts accept, so you know before checkout whether your card, prepaid card, PayPal, crypto or local wallet will work.</p>'
+        + "<h1>Can I Pay: AI API payment method checker</h1>"
+        + f'<p class="lead">Can I Pay is a free, no-signup payment method checker. It shows which payment methods {N} AI APIs, AI tools and developer hosts accept, so you know before checkout whether your card, prepaid card, PayPal, crypto or local wallet will work.</p>'
         + f'<p class="meta">Every row links the service\'s own billing docs or staff answer. Last checked {CHECKED}. Open data (CC BY 4.0): <a href="data.json">data.json</a>, <a href="data.csv">data.csv</a>.</p>'
         + '<ul class="facts">'
         + f'<li><b>Prepaid cards refused</b><span>{esc(names(prepaid_no))}</span></li>'
