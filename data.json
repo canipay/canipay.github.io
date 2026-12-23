@@ -85,7 +85,7 @@
    "wallets": "partial",
    "note": "Major credit cards, Alipay and USDC. PayPal is listed as in progress. Crypto purchases can carry an extra processing fee.",
    "source": "https://openrouter.ai/docs/faq",
-   "workaround": "USDC is the only crypto option."
+   "workaround": "OpenRouter's support page lists USDC as the only crypto. AI agents can also buy credits with OUSD (Open USD) or, when offered, USDC.e (bridged USDC), both dollar stablecoins on the Tempo blockchain: $5 minimum plus a fee, 5% by default (checked 23 Dec 2026)."
   },
   {
    "id": "deepseek",

@@ -213,7 +213,9 @@ PAGES = [
         "slug": "openrouter",
         "q": "How can I pay for OpenRouter?",
         "a": ("According to Can I Pay's check of OpenRouter's support page, OpenRouter takes major credit cards, Alipay and USDC. "
-              "Crypto purchases can carry an extra processing fee, USDC is the only coin, and PayPal is listed as in progress, so it isn't available yet."),
+              "Crypto purchases can carry an extra processing fee, USDC is the only coin that page lists, and PayPal is listed as in progress, so it isn't available yet. "
+              "AI agents have a separate route, checked on 23 December 2026: OpenRouter's docs let an agent buy credits with OUSD (Open USD) or, when offered, USDC.e (bridged USDC), both dollar stablecoins on the Tempo blockchain. "
+              "The minimum is $5 of credits plus a fee, 5% by default. The account needs credit purchases enabled and a billing management key from its owner."),
         "rows": [BY["openrouter"], BY["deepseek"]],
         "who": "Developers who want one balance for many AI models and need a non-card route such as Alipay or USDC.",
     },
