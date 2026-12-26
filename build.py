@@ -116,7 +116,7 @@ def row(s, prefix=""):
     comm = '<span class="tag">community-reported</span>' if s.get("community") else ""
     return (f'<tr id="{s["id"]}"><th scope="row"><a href="{prefix}#{s["id"]}">{esc(s["name"])}</a>'
             f'<span class="cat">{esc(s["category"])}</span></th>{cells}'
-            f'<td class="note">{esc(s["note"])}{extra}{comm}<span class="src">Source: {srcs}. Checked {CHECKED}.</span></td></tr>')
+            f'<td class="note">{esc(s["note"])}{extra}{comm}<span class="src">Source: {srcs}. Checked {s.get("checked", CHECKED)}.</span></td></tr>')
 
 
 def table(rows, prefix=""):
@@ -161,15 +161,15 @@ PAGES = [
         "q": "Which developer tools and AI APIs accept crypto?",
         "a": (f"Can I Pay checked {N} AI APIs, AI tools and developer hosts and found {len(crypto)} that take crypto: {names(crypto)}. All of them also take credit cards. "
               "Cloudflare and OpenRouter take USDC. Vultr takes BTC, ETH, USDC and more, but only after a first payment by card or PayPal. DigitalOcean takes stablecoins for some customers. "
-              "For GPUs, RunPod takes crypto after an identity check, Vast.ai uses BitPay and Crypto.com, and SaladCloud takes USDC, USDT and RENDER on Solana."),
+              "For GPUs, RunPod takes crypto after an identity check, Vast.ai uses BitPay and Crypto.com, SaladCloud takes USDC, USDT and RENDER on Solana, and Lium takes crypto by invoice or TAO."),
         "rows": crypto + [BY["openai-api"], BY["github"], BY["hetzner"], BY["netlify"]],
         "extra": ("<h2>Do you still need a card?</h2><p>Often, yes. Taking crypto once is not the same as taking it every month.</p><ul>"
                   "<li><b>Cloudflare:</b> no card needed. One signed approval covers later renewals and usage charges in USDC, on Base or Polygon.</li>"
-                  "<li><b>RunPod, Vast.ai and SaladCloud:</b> crypto works for manual top-ups. Automatic top-ups need a saved card.</li>"
+                  "<li><b>RunPod, Vast.ai, SaladCloud and Lium:</b> crypto works for manual top-ups. Automatic top-ups need a saved card.</li>"
                   "<li><b>Vultr:</b> crypto deposits are manual, and the account must first be funded by card or PayPal.</li>"
                   "<li><b>DigitalOcean:</b> you can save a crypto wallet, but not in every location. Setup charges $25, which becomes account credit.</li>"
                   "<li><b>OpenRouter:</b> we found nothing on automatic crypto top-ups in its FAQ.</li></ul>"
-                  "<h2>Before you send funds</h2><p>OpenRouter and Vultr say crypto payments are not refundable. SaladCloud supports the Solflare wallet but not Phantom yet. "
+                  "<h2>Before you send funds</h2><p>OpenRouter and Vultr say crypto payments are not refundable. SaladCloud supports the Solflare wallet but not Phantom yet. Lium wants payment from your own wallet, not an exchange. "
                   "OpenAI, Railway, GitHub, Hetzner and Netlify take cards but list no crypto option.</p>"),
         "who": "Developers and teams who want to pay by crypto now and keep a card as backup, or the other way round.",
     },
@@ -254,18 +254,18 @@ PAGES = [
         "slug": "without-credit-card",
         "q": "Which AI APIs can I pay for without a credit card?",
         "a": ("Can I Pay found several AI APIs and GPU clouds with a non-card route: DeepSeek takes PayPal, Alipay and WeChat Pay; OpenRouter takes Alipay and USDC; "
-              "Groq takes US bank accounts and SEPA direct debit; xAI takes bank transfer for prepaid credits; and RunPod, Vast.ai and SaladCloud take crypto. "
+              "Groq takes US bank accounts and SEPA direct debit; xAI takes bank transfer for prepaid credits; and RunPod, Vast.ai, SaladCloud and Lium take crypto. "
               "The OpenAI API takes a regular bank debit card, but not prepaid cards, PayPal or crypto."),
-        "rows": [BY["deepseek"], BY["openrouter"], BY["groq"], BY["xai-api"], BY["runpod"], BY["vast-ai"], BY["salad"], BY["openai-api"]],
+        "rows": [BY["deepseek"], BY["openrouter"], BY["groq"], BY["xai-api"], BY["runpod"], BY["vast-ai"], BY["salad"], BY["lium"], BY["openai-api"]],
         "who": "Students and developers without a credit card, or whose card is refused abroad.",
     },
     {
         "slug": "gpu-clouds",
         "q": "Which GPU clouds accept crypto or prepaid cards?",
         "a": ("Can I Pay found that RunPod takes crypto after KYC and prepaid cards for deposits of $100 or more, Vast.ai takes crypto through BitPay and Crypto.com, "
-              "and SaladCloud takes USDC, USDT and RENDER on Solana. Lambda only accepts major credit cards, refuses debit and prepaid cards, and places a $10 pre-authorization to check the card. "
-              "In all three crypto clouds, automatic top-ups still need a card."),
-        "rows": [BY["runpod"], BY["vast-ai"], BY["salad"], BY["lambda"]],
+              "SaladCloud takes USDC, USDT and RENDER on Solana, and Lium takes crypto by invoice or TAO. Lambda only accepts major credit cards, refuses debit and prepaid cards, and places a $10 pre-authorization to check the card. "
+              "In all four crypto clouds, automatic top-ups still need a card."),
+        "rows": [BY["runpod"], BY["vast-ai"], BY["salad"], BY["lium"], BY["lambda"]],
         "who": "Developers renting GPUs who don't want to, or can't, use a credit card.",
     },
 ]
@@ -347,7 +347,7 @@ for p in PAGES:
             + f'<nav class="crumb"><a href="/">Can I Pay</a> / {esc(p["q"])}</nav>'
             + f"<h1>{esc(p['q'])}</h1>"
             + f'<p class="lead">{esc(p["a"])}</p>'
-            + (f'<p class="meta">Every row links the service\'s own billing docs or a staff answer. Last checked {CHECKED}.</p>' if p["rows"] else "")
+            + (f'<p class="meta">Every row links the service\'s own billing docs or a staff answer. Last full check {CHECKED}; rows checked later show their own date.</p>' if p["rows"] else "")
             + (table(p["rows"], prefix="/") if p["rows"] else "")
             + p.get("extra", "")
             + f"<h2>Who this page is for</h2><p>{esc(p['who'])}</p>"
@@ -365,7 +365,7 @@ FAQ = [
      "No. OpenAI's help center says API credits take only standard credit or debit cards, and prepaid cards are refused.", "openai-api"),
     ("Which AI and dev services take crypto as well as cards?",
      "OpenRouter takes USDC. Vultr takes BTC, ETH, USDC and more after a first card or PayPal payment, Cloudflare takes USDC, and DigitalOcean lets you save a crypto wallet. "
-     "GPU clouds RunPod (after an identity check), Vast.ai and SaladCloud take crypto too. All seven also take credit cards. OpenAI, Railway, GitHub, Hetzner and Netlify list no crypto option.", "crypto"),
+     "GPU clouds RunPod (after an identity check), Vast.ai, SaladCloud and Lium take crypto too. All eight also take credit cards. OpenAI, Railway, GitHub, Hetzner and Netlify list no crypto option.", "crypto"),
     ("I only have a prepaid card. Which hosts still work?",
      "Fly.io lets a prepaid card buy prepaid credits, though not be the saved card, and RunPod takes prepaid deposits of $100 or more. DigitalOcean suggests adding the prepaid card to PayPal "
      "and paying through PayPal. Claude's Team plan accepts prepaid cards.", "prepaid-card"),
@@ -404,7 +404,7 @@ home = (head("Can I Pay: which payment methods AI APIs and dev tools accept",
              "/", home_ld)
         + "<h1>Can I Pay: AI API payment method checker</h1>"
         + f'<p class="lead">Can I Pay is a free, no-signup payment method checker. It shows which payment methods {N} AI APIs, AI tools and developer hosts accept, so you know before checkout whether your card, prepaid card, PayPal, crypto or local wallet will work.</p>'
-        + f'<p class="meta">Every row links the service\'s own billing docs or staff answer. Last checked {CHECKED}. Open data (CC BY 4.0): <a href="data.json">data.json</a>, <a href="data.csv">data.csv</a>.</p>'
+        + f'<p class="meta">Every row links the service\'s own billing docs or staff answer. Last full check {CHECKED}; rows checked later show their own date. Open data (CC BY 4.0): <a href="data.json">data.json</a>, <a href="data.csv">data.csv</a>.</p>'
         + '<ul class="facts">'
         + f'<li><b>Prepaid cards refused</b><span>{esc(names(prepaid_no))}</span></li>'
         + f'<li><b>PayPal accepted (some with limits)</b><span>{esc(names(paypal))}</span></li>'
@@ -434,7 +434,7 @@ with open("data.csv", "w", newline="") as f:
     w.writerow(["id", "name", "category", *M, "note", "source", "source2", "source3", "community_reported", "checked"])
     for s in SV:
         w.writerow([s["id"], s["name"], s["category"], *[s[m] for m in M], s["note"], s["source"],
-                    s.get("source2", ""), s.get("source3", ""), "yes" if s.get("community") else "", CHECKED])
+                    s.get("source2", ""), s.get("source3", ""), "yes" if s.get("community") else "", s.get("checked", CHECKED)])
 
 urls = ["/"] + [f"/{p['slug']}" for p in PAGES]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

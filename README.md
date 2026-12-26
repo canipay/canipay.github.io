@@ -6,7 +6,7 @@ Live: https://canipay.github.io/ · Dataset: https://huggingface.co/datasets/SAF
 
 Can I Pay is for buyers checking before checkout. It is not a directory of payment providers for merchants, and it is not affiliated with CanPay, the cannabis debit app.
 
-## The table (checked 2026-12-06)
+## The table (full check 2026-12-06, Lium 2026-12-27)
 
 | Service | Credit | Debit | Prepaid | PayPal | Crypto | Bank | Wallets | Source |
 |---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Can I Pay is for buyers checking before checkout. It is not a directory of payme
 | Cloudflare | Yes | Not stated | Limited | Yes | Yes | Limited | Yes | [developers.cloudflare.com](https://developers.cloudflare.com/billing/get-started/update-billing-info/) |
 | DigitalOcean | Yes | Yes | No | Limited | Limited | Limited | Limited | [docs.digitalocean.com](https://docs.digitalocean.com/products/billing/pay-bills/) |
 | Hetzner | Yes | Not stated | Not stated | Limited | No | Yes | No | [docs.hetzner.com](https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview) |
-| Vultr | Yes | Yes | Not stated | Yes | Yes | Limited | Yes | [docs.vultr.com](https://docs.vultr.com/support/platform/billing/what-payment-methods-do-you-accept) |
+| Vultr | Yes | Yes | Not stated | Yes | Limited | Limited | Yes | [docs.vultr.com](https://docs.vultr.com/support/platform/billing/what-payment-methods-do-you-accept) |
 | xAI API (Grok) | Yes | Not stated | Not stated | Not stated | Not stated | Yes | Not stated | [docs.x.ai](https://docs.x.ai/console/billing) |
 | Groq API | Yes | Not stated | Not stated | Not stated | Not stated | Yes | Not stated | [console.groq.com](https://console.groq.com/docs/billing-faqs) |
 | Together AI | Yes | Yes | No | Not stated | Not stated | Limited | Not stated | [docs.together.ai](https://docs.together.ai/docs/billing-payment-methods) |
@@ -40,6 +40,7 @@ Can I Pay is for buyers checking before checkout. It is not a directory of payme
 | RunPod | Yes | Not stated | Limited | Not stated | Yes | Limited | Not stated | [docs.runpod.io](https://docs.runpod.io/accounts-billing/billing) |
 | Vast.ai | Yes | Not stated | Not stated | No | Yes | Not stated | Not stated | [docs.vast.ai](https://docs.vast.ai/guides/reference/billing) |
 | SaladCloud | Yes | Yes | Not stated | Not stated | Yes | Not stated | Not stated | [docs.salad.com](https://docs.salad.com/general/explanation/billing) |
+| Lium | Yes | Not stated | Not stated | Not stated | Yes | Not stated | Not stated | [docs.lium.io](https://docs.lium.io/pod-users/billing) |
 | Lambda Cloud | Yes | No | No | No | No | No | No | [docs.lambda.ai](https://docs.lambda.ai/public-cloud/on-demand/billing) |
 | Netlify | Yes | Not stated | Not stated | No | No | Limited | Yes | [docs.netlify.com](https://docs.netlify.com/manage/accounts-and-billing/billing/manage-payments/) |
 | Docker | Yes | Not stated | Not stated | Not stated | Not stated | Limited | Yes | [docs.docker.com](https://docs.docker.com/subscription-billing/manage/payment-method/) |
@@ -57,5 +58,7 @@ Values: `yes`, `no`, `partial` (shown as Limited: accepted with conditions, see 
 ## Fix a row
 
 Open an issue or pull request that edits `data.json` and links the page that proves the change. Rows without a source link aren't merged.
+
+Vendors can suggest their own service. Please say you work there. We check every cell against public docs and may wait if the docs are new or disagree with each other. A listing isn't an endorsement and can't be bought.
 
 Maintained by @heist_celo. Not affiliated with any listed service. No paid placements. Data licensed CC BY 4.0 (see LICENSE).
