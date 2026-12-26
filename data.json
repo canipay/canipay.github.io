@@ -357,6 +357,21 @@
    "source2": "https://docs.perplexity.ai/docs/resources/aws-marketplace"
   },
   {
+   "id": "flatkey",
+   "name": "Flatkey",
+   "category": "AI API",
+   "credit": "yes",
+   "debit": "unknown",
+   "prepaid": "unknown",
+   "paypal": "unknown",
+   "crypto": "unknown",
+   "bank": "unknown",
+   "wallets": "yes",
+   "note": "Prepaid balance without a subscription, topped up by card, Pix, UPI or Alipay. Stripe processes the payment.",
+   "source": "https://docs.flatkey.ai/dashboard/top-up",
+   "workaround": "UPI in India and Pix in Brazil."
+  },
+  {
    "id": "elevenlabs",
    "name": "ElevenLabs",
    "category": "AI subscription",

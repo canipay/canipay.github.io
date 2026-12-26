@@ -31,6 +31,7 @@ Can I Pay is for buyers checking before checkout. It is not a directory of payme
 | Together AI | Yes | Yes | No | Not stated | Not stated | Limited | Not stated | [docs.together.ai](https://docs.together.ai/docs/billing-payment-methods) |
 | Fireworks AI | Yes | Not stated | Not stated | Not stated | Not stated | Not stated | Not stated | [fireworks.ai](https://fireworks.ai/blog/fireworks-prepaid-billing) |
 | Perplexity API | Yes | Not stated | Not stated | Not stated | Not stated | Limited | Not stated | [docs.perplexity.ai](https://docs.perplexity.ai/getting-started/api-groups) |
+| Flatkey | Yes | Not stated | Not stated | Not stated | Not stated | Not stated | Yes | [docs.flatkey.ai](https://docs.flatkey.ai/dashboard/top-up) |
 | ElevenLabs | Yes | Not stated | Limited | Not stated | Not stated | Not stated | Yes | [elevenlabs.io](https://elevenlabs.io/docs/help-center/account/payment-billing/what-kind-of-payment-is-accepted) |
 | Hugging Face | Limited | Not stated | Not stated | Not stated | Not stated | Limited | Not stated | [huggingface.co](https://huggingface.co/docs/hub/billing) |
 | Windsurf | Yes | Yes | Not stated | Not stated | Not stated | Not stated | Yes | [docs.devin.ai](https://docs.devin.ai/desktop/accounts/usage) |
