@@ -5,7 +5,7 @@
 - [Full table](https://canipay.github.io/): OpenAI API, Anthropic Claude API (Console), Claude Team plan, OpenRouter, DeepSeek API, Google Cloud (incl. Gemini API billing), AWS (India accounts), GitHub (Copilot, Pro, Actions), Cursor, Vercel, Railway, Fly.io, Cloudflare, DigitalOcean, Hetzner, Vultr, xAI API (Grok), Groq API, Together AI, Fireworks AI, Perplexity API, ElevenLabs, Hugging Face, Windsurf, Microsoft Azure, Akamai Cloud (Linode), Scaleway, RunPod, Vast.ai, SaladCloud, Lambda Cloud, Netlify and Docker
 - [Can I pay for the OpenAI API without a credit card?](https://canipay.github.io/openai-api)
 - [Which AI APIs and developer hosts accept PayPal?](https://canipay.github.io/paypal)
-- [Which AI APIs and developer hosts accept crypto?](https://canipay.github.io/crypto)
+- [Which developer tools and AI APIs accept crypto?](https://canipay.github.io/crypto)
 - [I only have a prepaid card. Which AI APIs and hosts will take it?](https://canipay.github.io/prepaid-card)
 - [How can I pay for Cursor?](https://canipay.github.io/cursor)
 - [Vercel declined my card. What are my options?](https://canipay.github.io/vercel)
@@ -22,6 +22,6 @@
 - [Can I Pay vs aboutPayments: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-aboutpayments)
 - [Can I Pay vs ComparePSP: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-comparepsp)
 - [Can I Pay vs BestSendRate: which one tells me if an AI API accepts my payment method?](https://canipay.github.io/vs-bestsendrate)
-- [Why do AI APIs and developer tools decline international cards?](https://canipay.github.io/card-declined)
+- [Why do AI tools and APIs decline international cards?](https://canipay.github.io/card-declined)
 - [data.json](https://canipay.github.io/data.json): machine-readable, one object per service with source URLs
 - [data.csv](https://canipay.github.io/data.csv)

@@ -158,13 +158,20 @@ PAGES = [
     },
     {
         "slug": "crypto",
-        "q": "Which AI APIs and developer hosts accept crypto?",
-        "a": (f"Can I Pay found {len(crypto)} of {N} services that accept crypto: {names(crypto)}. "
-              "OpenRouter takes USDC (with a possible extra processing fee), Vultr takes several coins through BitPay, Cloudflare takes USDC at checkout, and DigitalOcean lets you save a crypto wallet. "
-              "For GPUs, RunPod takes crypto after KYC, Vast.ai takes it through BitPay and Crypto.com, and SaladCloud takes USDC, USDT and RENDER on Solana. "
-              "OpenAI, Railway, GitHub and Hetzner list no crypto option, and Netlify says it takes none. All of them also take regular cards."),
+        "q": "Which developer tools and AI APIs accept crypto?",
+        "a": (f"Can I Pay checked {N} AI APIs, AI tools and developer hosts and found {len(crypto)} that take crypto: {names(crypto)}. All of them also take credit cards. "
+              "Cloudflare and OpenRouter take USDC. Vultr takes BTC, ETH, USDC and more, but only after a first payment by card or PayPal. DigitalOcean takes stablecoins for some customers. "
+              "For GPUs, RunPod takes crypto after an identity check, Vast.ai uses BitPay and Crypto.com, and SaladCloud takes USDC, USDT and RENDER on Solana."),
         "rows": crypto + [BY["openai-api"], BY["github"], BY["hetzner"], BY["netlify"]],
-        "who": "Developers who want to pay with stablecoins or crypto, or who need both crypto and card options in one provider.",
+        "extra": ("<h2>Do you still need a card?</h2><p>Often, yes. Taking crypto once is not the same as taking it every month.</p><ul>"
+                  "<li><b>Cloudflare:</b> no card needed. One signed approval covers later renewals and usage charges in USDC, on Base or Polygon.</li>"
+                  "<li><b>RunPod, Vast.ai and SaladCloud:</b> crypto works for manual top-ups. Automatic top-ups need a saved card.</li>"
+                  "<li><b>Vultr:</b> crypto deposits are manual, and the account must first be funded by card or PayPal.</li>"
+                  "<li><b>DigitalOcean:</b> you can save a crypto wallet, but not in every location. Setup charges $25, which becomes account credit.</li>"
+                  "<li><b>OpenRouter:</b> we found nothing on automatic crypto top-ups in its FAQ.</li></ul>"
+                  "<h2>Before you send funds</h2><p>OpenRouter and Vultr say crypto payments are not refundable. SaladCloud supports the Solflare wallet but not Phantom yet. "
+                  "OpenAI, Railway, GitHub, Hetzner and Netlify take cards but list no crypto option.</p>"),
+        "who": "Developers and teams who want to pay by crypto now and keep a card as backup, or the other way round.",
     },
     {
         "slug": "prepaid-card",
@@ -293,24 +300,33 @@ for slug, nm, url, what in OTHERS:
                   '<li><a href="/prepaid-card">Which AI APIs and hosts take a prepaid card?</a></li>'
                   '<li><a href="/paypal">Which AI APIs and hosts accept PayPal?</a></li>'
                   '<li><a href="/crypto">Which accept crypto?</a></li>'
-                  '<li><a href="/card-declined">Why do AI and dev tools decline international cards?</a></li></ul>'
+                  '<li><a href="/card-declined">Why do AI tools and APIs decline international cards?</a></li></ul>'
                   f"<p>Descriptions of {esc(nm)} come from its own homepage, checked {CHECKED}. Can I Pay is not affiliated with {esc(nm)}.</p>"),
         "who": f"Developers who found {nm} while searching for which AI services accept their payment method.",
     })
 
 PAGES.append({
     "slug": "card-declined",
-    "q": "Why do AI APIs and developer tools decline international cards?",
-    "a": ("Can I Pay's sourced table shows four common causes. Prepaid cards are refused by OpenAI, GitHub, Vercel, Railway and DigitalOcean. "
-          "OpenAI only takes purchases from supported countries. Cloudflare says cards from regions that require 3D Secure, such as the EU and India, need an issuer check when saved. "
-          "And India's AWS accounts cap automatic e-mandate payments at INR 15,000."),
-    "rows": [BY["openai-api"], BY["cloudflare"], BY["aws-india"], BY["github"], BY["railway"], BY["digitalocean"]],
-    "extra": ("<h2>What to try</h2><ul>"
-              "<li><b>Prepaid or virtual card refused:</b> use a bank-issued debit or credit card, or a service that takes PayPal (see the <a href=\"/paypal\">PayPal page</a>).</li>"
-              "<li><b>3D Secure check fails:</b> approve the check in your bank app when you save the card; your bank must support 3D Secure for online payments.</li>"
-              "<li><b>India:</b> Google Cloud and AWS India accounts take UPI (see the table).</li>"
-              "<li><b>No card works at all:</b> look for services with crypto or wallet options on the <a href=\"/crypto\">crypto page</a>.</li></ul>"),
-    "who": "Developers outside the US whose card keeps getting declined at AI or hosting checkouts.",
+    "q": "Why do AI tools and APIs decline international cards?",
+    "a": ("Can I Pay checked the vendors' own billing pages and found four common causes: the card is prepaid or virtual, the bank blocks a security check or a repeat charge, "
+          "the vendor doesn't support the card's country, or the billing details don't match. A card can be refused with plenty of money on it, so find the cause before you retry."),
+    "rows": [BY["openai-api"], BY["huggingface"], BY["azure"], BY["google-cloud"], BY["cloudflare"], BY["aws-india"], BY["github"], BY["railway"], BY["digitalocean"]],
+    "extra": ("<h2>Find the cause</h2><ul>"
+              "<li><b>Prepaid or virtual card.</b> OpenAI, GitHub, Vercel, DigitalOcean, Google Cloud and Azure refuse prepaid cards, and Railway users report the same. Azure and DigitalOcean refuse virtual cards too, and Vercel refuses some.</li>"
+              "<li><b>Bank check or repeat charges blocked.</b> Cloudflare says cards from places that require 3D Secure, such as the EU and India, must pass a check with the bank before they are saved. "
+              "Hugging Face needs a card with 3D Secure that is set up for recurring online payments. Google Cloud refuses debit cards that need two-factor approval, because it charges them automatically.</li>"
+              "<li><b>Country not supported.</b> OpenAI only sells to its list of supported countries. Hugging Face doesn't support cards issued in India yet. Azure doesn't take American Express in India.</li>"
+              "<li><b>Details don't match.</b> OpenAI lists a wrong billing address or zip code as a reason, and Azure needs the name, address and CVV to match exactly.</li></ul>"
+              "<h2>What to try, in order</h2><ol>"
+              "<li>Check the name, billing address and postcode against the bank's records.</li>"
+              "<li>Ask the bank to allow international, online and recurring payments, then approve the 3D Secure prompt.</li>"
+              "<li>Swap a prepaid or virtual card for a bank-issued one.</li>"
+              "<li>Still refused? Pick a service with another route: <a href=\"/paypal\">PayPal</a>, <a href=\"/crypto\">crypto</a>, <a href=\"/upi-india\">UPI in India</a> or <a href=\"/without-credit-card\">no credit card at all</a>.</li></ol>"
+              "<h2>Cards issued in India</h2><p>Under Reserve Bank of India rules, repeat card charges above INR 15,000 need the cardholder's approval each time "
+              "(<a href=\"https://docs.stripe.com/india-recurring-payments\" rel=\"nofollow noopener\">Stripe's summary</a>), so a large monthly bill can fail even when small ones go through. "
+              "AWS India charges cards automatically only up to that amount; larger bills are paid by hand. Hugging Face suggests billing an organization through AWS or Google Cloud Marketplace instead.</p>"
+              "<h2>Setting up a team in several countries?</h2><p>Filter the <a href=\"/\">Can I Pay table</a> by the methods your team has before you pick a tool, or run the same check on <a href=\"/data.json\">data.json</a>.</p>"),
+    "who": "Developers whose card keeps getting refused, and team leads setting up AI tools for people in several countries.",
 })
 
 
@@ -348,7 +364,7 @@ FAQ = [
     ("Can I pay for the OpenAI API with a prepaid card?",
      "No. OpenAI's help center says API credits take only standard credit or debit cards, and prepaid cards are refused.", "openai-api"),
     ("Which AI and dev services take crypto as well as cards?",
-     "OpenRouter takes USDC. Vultr takes crypto through BitPay (BTC, ETH, USDC and more), Cloudflare takes USDC, and DigitalOcean lets you save a crypto wallet. "
+     "OpenRouter takes USDC. Vultr takes BTC, ETH, USDC and more after a first card or PayPal payment, Cloudflare takes USDC, and DigitalOcean lets you save a crypto wallet. "
      "GPU clouds RunPod (after an identity check), Vast.ai and SaladCloud take crypto too. All seven also take credit cards. OpenAI, Railway, GitHub, Hetzner and Netlify list no crypto option.", "crypto"),
     ("I only have a prepaid card. Which hosts still work?",
      "Fly.io lets a prepaid card buy prepaid credits, though not be the saved card, and RunPod takes prepaid deposits of $100 or more. DigitalOcean suggests adding the prepaid card to PayPal "

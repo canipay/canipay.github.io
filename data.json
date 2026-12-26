@@ -243,9 +243,10 @@
    "crypto": "partial",
    "bank": "partial",
    "wallets": "partial",
-   "note": "Cards, saved crypto wallets and third-party providers. PayPal, Google Pay and Apple Pay for one-time payments; PayPal needs a small prepayment. ACH for qualifying US customers. Prepaid cards refused.",
+   "note": "Cards, saved crypto wallets and third-party providers. Crypto wallets are limited to some customers and locations, with a $25 setup charge credited to the account (checked 27 Dec 2026). PayPal, Google Pay and Apple Pay for one-time payments; PayPal needs a small prepayment. ACH for qualifying US customers. Prepaid cards refused.",
    "source": "https://docs.digitalocean.com/products/billing/pay-bills/",
    "workaround": "Add a prepaid card to PayPal and pay through PayPal.",
+   "source3": "https://docs.digitalocean.com/products/billing/manage-payment-methods/",
    "source2": "https://docs.digitalocean.com/support/why-was-my-card-declined"
   },
   {
@@ -272,10 +273,10 @@
    "debit": "yes",
    "prepaid": "unknown",
    "paypal": "yes",
-   "crypto": "yes",
+   "crypto": "partial",
    "bank": "partial",
    "wallets": "yes",
-   "note": "Visa, Mastercard, Amex, Discover and JCB credit and debit cards; crypto through BitPay (BTC, ETH, USDC and more); PayPal, Alipay and UnionPay. Wire transfer and ACH are arranged with Vultr billing; gift codes also work.",
+   "note": "Visa, Mastercard, Amex, Discover and JCB credit and debit cards; crypto through BitPay (BTC, ETH, USDC and more); PayPal, Alipay and UnionPay. Wire transfer and ACH are arranged with Vultr billing; gift codes also work. The account must be funded by card or PayPal before the first crypto deposit (checked 27 Dec 2026).",
    "source": "https://docs.vultr.com/support/platform/billing/what-payment-methods-do-you-accept",
    "workaround": "One of the few hosts with direct crypto.",
    "source2": "https://docs.vultr.com/platform/billing/make-account-payments"
